@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels>=0.14
+xgboost
+torch>=2.0
+matplotlib
+openpyxl

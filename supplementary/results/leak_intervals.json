@@ -1,0 +1,42 @@
+{
+ "leakage_audit": [
+  {
+   "origin": 24,
+   "forecast": 191414.87406751738,
+   "forecast_future_perturbed": 191414.87406751738,
+   "identical": true
+  },
+  {
+   "origin": 36,
+   "forecast": 180379.36791771406,
+   "forecast_future_perturbed": 180379.36791771406,
+   "identical": true
+  },
+  {
+   "origin": 45,
+   "forecast": 174233.61129416068,
+   "forecast_future_perturbed": 174233.61129416068,
+   "identical": true
+  },
+  {
+   "origin": 52,
+   "forecast": 183788.0675707997,
+   "forecast_future_perturbed": 183788.0675707997,
+   "identical": true
+  }
+ ],
+ "CSVB": {
+  "cov80": 0.8095238095238095,
+  "cov90": 0.8095238095238095,
+  "width80_kwh": 23632.07954787277,
+  "width90_kwh": 28072.161349582508,
+  "n_eval": 21
+ },
+ "Naive": {
+  "cov80": 0.9047619047619048,
+  "cov90": 0.9047619047619048,
+  "width80_kwh": 27032.380952380954,
+  "width90_kwh": 37457.142857142855,
+  "n_eval": 21
+ }
+}

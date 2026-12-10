@@ -1,0 +1,38 @@
+{
+ "pseudo_label_audit": [
+  {
+   "k": 0.5,
+   "positives": 5,
+   "negatives": 7
+  },
+  {
+   "k": 0.75,
+   "positives": 2,
+   "negatives": 10
+  },
+  {
+   "k": 1.0,
+   "positives": 0,
+   "negatives": 12
+  },
+  {
+   "k": 1.25,
+   "positives": 0,
+   "negatives": 12
+  },
+  {
+   "k": 1.5,
+   "positives": 0,
+   "negatives": 12
+  }
+ ],
+ "pseudo_label_5pos_months": [
+  37,
+  41,
+  45,
+  46,
+  47
+ ],
+ "circularity_snaive_auc": 1.0,
+ "sigma_kwh": 11653.235999999999
+}
