@@ -1,0 +1,429 @@
+Python 3.13.18 | numpy 2.5.3 | pandas 3.0.5 | scipy 1.18.1 | statsmodels 0.15.0 | sklearn 1.9.1 | xgboost 3.4.1 | torch 2.15.0+cu132 | CPU: x86_64
+======================================================================
+CSVB revision pipeline | 53 months (Jan-22 .. May-26) | rolling targets Jan-24 .. May-26
+======================================================================
+
+[1] Leakage audit (future values perturbed -> forecast must be identical)
+    [{'origin': 24, 'identical': True}, {'origin': 36, 'identical': True}, {'origin': 45, 'identical': True}, {'origin': 52, 'identical': True}]
+
+[2] Rolling-origin forecasts (all models refitted every month, 5 seeds)...
+    origin 25/53 done
+    origin 26/53 done
+    origin 27/53 done
+    origin 28/53 done
+    origin 29/53 done
+    origin 30/53 done
+    origin 31/53 done
+    origin 32/53 done
+    origin 33/53 done
+    origin 34/53 done
+    origin 35/53 done
+    origin 36/53 done
+    origin 37/53 done
+    origin 38/53 done
+    origin 39/53 done
+    origin 40/53 done
+    origin 41/53 done
+    origin 42/53 done
+    origin 43/53 done
+    origin 44/53 done
+    origin 45/53 done
+    origin 46/53 done
+    origin 47/53 done
+    origin 48/53 done
+    origin 49/53 done
+    origin 50/53 done
+    origin 51/53 done
+    origin 52/53 done
+    origin 53/53 done
+
+TABLE I  Rolling-origin accuracy
+                     RMSE        MAE   MAPE  MASE1  MASE12     R2  RMSE 2025  RMSE 2026
+CSVB            8370.122   6306.898  3.509  0.485   0.361 -0.003   7940.406   9884.738
+SSA-Trend       8697.114   6542.601  3.635  0.503   0.374 -0.083   8667.705  11237.610
+SSA-R           8908.611   6903.783  3.831  0.531   0.395 -0.137   8698.845  11172.977
+Theta           8943.404   7008.203  3.884  0.539   0.401 -0.146   8351.371  11537.081
+Transformer     9172.307   7358.820  4.092  0.566   0.421 -0.205   9129.511  11281.390
+SSA+ETS         9443.687   6939.091  3.839  0.533   0.397 -0.277   9467.654  11136.268
+ETS             9468.081   7286.051  4.035  0.560   0.417 -0.284   8853.471  11446.004
+Ridge-AR        9492.798   6998.804  3.880  0.538   0.400 -0.291   7059.424   9943.850
+SSA+ARIMA       9686.014   7047.835  3.937  0.542   0.403 -0.344   8417.329  12312.285
+VAE-LSTM        9760.924   7545.486  4.225  0.580   0.432 -0.365   9716.132  10993.678
+BiLSTM          9840.079   7634.237  4.268  0.587   0.437 -0.387   9694.820  11637.907
+LSTM            9961.265   7788.432  4.357  0.599   0.446 -0.421  10113.282  11470.822
+SARIMA          9967.343   7021.655  3.881  0.540   0.402 -0.423   7871.423   8134.234
+Naive           9967.926   7057.241  3.921  0.543   0.404 -0.423   6458.023  10020.635
+ARIMA          10001.270   7156.679  3.977  0.550   0.409 -0.433   6458.023  10211.516
+XGBoost        11358.907   8301.847  4.679  0.638   0.475 -0.848   9363.672  14470.241
+SeasonalNaive  14343.012  12022.414  6.676  0.924   0.688 -1.946   9211.889  10965.181
+
+TABLE II  CSVB vs comparators (HLN-DM, Holm, block bootstrap)
+                ratio     lo     hi    HLN  p_HLN     dz  power  n_80  p_Holm
+comparator                                                                  
+SeasonalNaive  0.584  0.386  0.826 -3.209  0.003 -0.596  0.872    25   0.053
+XGBoost        0.737  0.649  1.068 -1.585  0.124 -0.294  0.334    93   1.000
+LSTM           0.840  0.732  1.122 -1.506  0.143 -0.280  0.307   103   1.000
+BiLSTM         0.851  0.751  1.153 -1.350  0.188 -0.251  0.256   127   1.000
+VAE-LSTM       0.858  0.751  1.149 -1.255  0.220 -0.233  0.228   147   1.000
+Transformer    0.913  0.812  1.116 -1.130  0.268 -0.210  0.194   181   1.000
+ETS            0.884  0.834  1.136 -1.046  0.304 -0.194  0.173   210   1.000
+ARIMA          0.837  0.741  1.176 -1.026  0.314 -0.190  0.168   219   1.000
+SSA+ARIMA      0.864  0.821  1.187 -1.017  0.318 -0.189  0.166   223   1.000
+Naive          0.840  0.741  1.180 -1.002  0.325 -0.186  0.162   229   1.000
+SARIMA         0.840  0.717  1.203 -0.966  0.342 -0.179  0.154   246   1.000
+SSA+ETS        0.886  0.785  1.228 -0.933  0.359 -0.173  0.147   264   1.000
+Ridge-AR       0.882  0.801  1.156 -0.883  0.385 -0.164  0.137   294   1.000
+Theta          0.936  0.877  1.171 -0.759  0.454 -0.141  0.114   397   1.000
+SSA-R          0.940  0.848  1.096 -0.649  0.522 -0.120  0.096   544   1.000
+SSA-Trend      0.962  0.868  1.229 -0.354  0.726 -0.066  0.064  1819   1.000
+
+TABLE III  Ablation
+                              RMSE  seed_mean  seed_sd  p_HLN  seeds_worse
+CSVB                     8370.122   8375.290   94.955    NaN          NaN
+BiLSTM->LSTM             8465.475   8484.536   55.776  0.513          3.0
+-VAE                     8483.687   8502.685  102.048  0.527          5.0
+-TrendBlend (lambda=0)  10242.461  10287.306  108.747  0.184          5.0
+-SSA                    10180.906  10231.857   74.187  0.209          5.0
+
+Residual diagnostics: {
+ "mean_error": -1151.5926888166296,
+ "bias_p": 0.46844256831582226,
+ "ljungbox_p_lag3": 0.648013850363794,
+ "ljungbox_p_lag6": 0.7171698697272995,
+ "shapiro_p": 0.6324269226137472,
+ "arch_p": 0.8797006299690922,
+ "largest_errors": {
+  "Jan-24": -20914.874067517376,
+  "Mar-26": 15528.58679162708,
+  "May-25": 13735.499818554206,
+  "Jan-26": -13656.618419962935,
+  "Apr-25": 12406.538592319062
+ }
+}
+
+lambda per origin (mean over seeds): {24: 1.0, 25: 1.0, 26: 1.0, 27: 1.0, 28: 1.0, 29: 1.0, 30: 1.0, 31: 0.7, 32: 0.48, 33: 0.6, 34: 0.6, 35: 0.68, 36: 1.0, 37: 0.6, 38: 0.4, 39: 0.6, 40: 0.74, 41: 0.0, 42: 0.0, 43: 0.16, 44: 0.16, 45: 0.16, 46: 0.1, 47: 0.3, 48: 0.48, 49: 0.2, 50: 0.2, 51: 0.32, 52: 0.3}
+
+Parameters: {'-SSA': 3033, '-VAE': 3033, 'BiLSTM': 2465, 'BiLSTM->LSTM': 1545, 'CSVB': 3033, 'LSTM': 1233, 'Transformer': 2369, 'VAE-LSTM': 2777}
+Fit time per origin (s): {'-SSA': 0.392, '-VAE': 0.329, 'ARIMA': 0.193, 'BiLSTM': 0.161, 'BiLSTM->LSTM': 0.418, 'CSVB': 0.397, 'ETS': 0.014, 'LSTM': 0.135, 'Naive': 0.0, 'Ridge-AR': 0.002, 'SARIMA': 0.669, 'SSA+ARIMA': 0.281, 'SSA+ETS': 0.019, 'SSA-R': 0.0, 'SSA-Trend': 0.0, 'SeasonalNaive': 0.0, 'Theta': 0.007, 'Transformer': 0.285, 'VAE-LSTM': 0.224, 'XGBoost': 0.033}
+
+[3] Anomaly screening (pseudo-label audit + synthetic injection)...
+    magnitude 1.5 sigma done
+    magnitude 2.0 sigma done
+    magnitude 3.0 sigma done
+    magnitude 4.0 sigma done
+{
+ "pseudo_labels": {
+  "0.5": 5,
+  "0.75": 2,
+  "1.0": 0
+ },
+ "pseudo_positive_months": [
+  "Jan-25",
+  "May-25",
+  "Sep-25",
+  "Oct-25",
+  "Nov-25"
+ ],
+ "circularity_seasonal_naive_auc": 1.0,
+ "sigma_kwh": 11653.235999999999,
+ "weight_sensitivity": [
+  {
+   "mag": 1.5,
+   "frac_random_weights_beating_paper": 0.218,
+   "corr_auc_resid_weight": 0.6587333204421962
+  },
+  {
+   "mag": 2.0,
+   "frac_random_weights_beating_paper": 0.1655,
+   "corr_auc_resid_weight": 0.7967039844349504
+  },
+  {
+   "mag": 3.0,
+   "frac_random_weights_beating_paper": 0.2795,
+   "corr_auc_resid_weight": 0.834130992611755
+  },
+  {
+   "mag": 4.0,
+   "frac_random_weights_beating_paper": 0.426,
+   "corr_auc_resid_weight": 0.6793554396116906
+  }
+ ],
+ "seed_sd_of_fusion_auc": {
+  "1.5": 0.028,
+  "2.0": 0.027,
+  "3.0": 0.022,
+  "4.0": 0.027
+ }
+}
+
+TABLE VI  mean ROC-AUC / PR-AUC
+                           auc                          ap                     
+mag                       1.5    2.0    3.0    4.0    1.5    2.0    3.0    4.0
+rule                                                                          
+equal-weight fusion     0.736  0.835  0.905  0.864  0.539  0.609  0.716  0.623
+fusion (paper weights)  0.767  0.861  0.917  0.871  0.595  0.692  0.767  0.657
+max fusion              0.500  0.500  0.500  0.500  0.118  0.118  0.118  0.118
+resid:Naive             0.846  0.910  0.937  0.934  0.596  0.660  0.690  0.677
+resid:Ridge-AR          0.854  0.936  0.972  0.982  0.673  0.771  0.860  0.905
+resid:SSA-R             0.810  0.895  0.975  0.971  0.691  0.777  0.908  0.875
+resid:SeasonalNaive     0.810  0.881  0.975  0.979  0.655  0.724  0.877  0.892
+single:ae               0.613  0.708  0.772  0.760  0.333  0.368  0.353  0.261
+single:iforest          0.560  0.626  0.660  0.687  0.250  0.304  0.283  0.302
+single:kl               0.428  0.363  0.361  0.376  0.168  0.153  0.152  0.166
+single:ocsvm            0.500  0.500  0.500  0.500  0.118  0.118  0.118  0.118
+single:resid            0.820  0.902  0.972  0.961  0.671  0.742  0.840  0.737
+single:ssa              0.779  0.815  0.802  0.711  0.561  0.568  0.525  0.387
+
+Threshold sensitivity (fusion, development false-alarm quantile)
+              f1  precision  recall   flags
+mag q                                     
+1.5 0.80  0.251      0.147   0.850  11.420
+    0.85  0.255      0.151   0.832  10.900
+    0.90  0.270      0.167   0.722   8.405
+    0.95  0.306      0.197   0.712   6.990
+2.0 0.80  0.294      0.173   0.990  11.525
+    0.85  0.300      0.177   0.985  11.205
+    0.90  0.329      0.205   0.858   8.335
+    0.95  0.353      0.229   0.808   6.990
+3.0 0.80  0.292      0.171   1.000  11.810
+    0.85  0.298      0.176   1.000  11.515
+    0.90  0.358      0.221   0.958   8.925
+    0.95  0.399      0.258   0.920   7.450
+4.0 0.80  0.279      0.162   1.000  12.460
+    0.85  0.285      0.166   1.000  12.155
+    0.90  0.347      0.212   0.982   9.475
+    0.95  0.374      0.238   0.918   8.055
+
+All tables, per-origin forecasts and figures saved to ./outputs/
+
+======================================================================
+ASHRAE Building 676 | 366 days | development 310 | test 56 days
+SSA spectrum (train days 1-256, L=14), % variance: [85.15  4.97  4.91  1.68  1.65  0.25] | w-corr(2,3)=1.00 w-corr(4,5)=1.00
+    Naive done
+    SeasonalNaive done
+    SSA-R done
+    SSA-Trend done
+    SSA+ETS done
+    SSA+ARIMA done
+    ARIMA done
+    SARIMA done
+    ETS done
+    Theta done
+    Ridge-AR done
+    XGBoost done
+    week starting day 311 done
+    week starting day 318 done
+    week starting day 325 done
+    week starting day 332 done
+    week starting day 339 done
+    week starting day 346 done
+    week starting day 353 done
+    week starting day 360 done
+
+TABLE VII  ASHRAE test (56 days)
+                    RMSE       MAE    MAPE  MASE1  MASE7     R2  RelRMSE_vs_SNaive
+SARIMA          693.995   517.610  13.443  0.493  1.106  0.750              0.793
+ETS             703.807   507.241  13.332  0.483  1.084  0.743              0.804
+SSA+ETS         748.816   563.669  14.549  0.537  1.204  0.709              0.855
+SSA-R           751.027   585.861  14.764  0.558  1.252  0.707              0.858
+CSVB            758.956   557.312  14.442  0.531  1.191  0.701              0.867
+Transformer     774.092   570.495  15.537  0.543  1.219  0.689              0.884
+XGBoost         782.581   601.841  15.839  0.573  1.286  0.682              0.894
+Ridge-AR        802.943   613.603  16.740  0.584  1.311  0.666              0.917
+SeasonalNaive   875.447   566.879  14.895  0.540  1.211  0.602              1.000
+Theta           876.635   645.838  15.324  0.615  1.380  0.601              1.001
+SSA+ARIMA       905.264   733.507  19.316  0.698  1.567  0.575              1.034
+ARIMA          1025.483   855.943  23.178  0.815  1.829  0.454              1.171
+BiLSTM         1098.230   857.444  23.062  0.817  1.832  0.374              1.254
+LSTM           1167.241   935.794  25.905  0.891  2.000  0.293              1.333
+SSA-Trend      1368.242  1224.109  35.234  1.166  2.616  0.029              1.563
+VAE-LSTM       1407.398  1287.044  35.494  1.226  2.750 -0.028              1.608
+Naive          1462.573  1001.438  30.210  0.954  2.140 -0.110              1.671
+
+CSVB vs comparators
+                ratio     lo     hi    HLN  p_HLN     dz  p_Holm
+comparator                                                     
+VAE-LSTM       0.539  0.403  0.604 -5.299  0.000 -0.708   0.000
+SSA-Trend      0.555  0.415  0.621 -4.481  0.000 -0.599   0.001
+LSTM           0.650  0.502  0.753 -3.326  0.002 -0.444   0.022
+Naive          0.519  0.357  0.601 -3.300  0.002 -0.441   0.022
+BiLSTM         0.691  0.515  0.849 -2.664  0.010 -0.356   0.121
+ARIMA          0.740  0.520  0.831 -2.212  0.031 -0.296   0.342
+SeasonalNaive  0.867  0.817  0.991 -1.859  0.068 -0.248   0.684
+Theta          0.866  0.652  1.076 -1.575  0.121 -0.210   1.000
+SSA+ARIMA      0.838  0.611  0.943 -1.460  0.150 -0.195   1.000
+ETS            1.078  0.958  1.196  1.144  0.258  0.153   1.000
+Ridge-AR       0.945  0.795  0.999 -1.106  0.274 -0.148   1.000
+SARIMA         1.094  0.917  1.185  1.007  0.318  0.135   1.000
+Transformer    0.980  0.874  1.017 -0.399  0.692 -0.053   1.000
+XGBoost        0.970  0.798  1.016 -0.392  0.696 -0.052   1.000
+SSA+ETS        1.014  0.906  1.100  0.262  0.794  0.035   1.000
+SSA-R          1.011  0.898  1.039  0.193  0.848  0.026   1.000
+
+Ablation
+                            RMSE  seed_mean  seed_sd  p_HLN  seeds_worse
+CSVB                    758.956    762.199   10.903    NaN          NaN
+BiLSTM->LSTM            764.841    766.859    9.673  0.678          3.0
+-VAE                    709.150    712.805    7.444  0.262          0.0
+-TrendBlend (lambda=0)  789.698    797.443   25.989  0.423          5.0
+-SSA                    786.684    794.868   29.022  0.460          5.0
+
+Diagnostics: {"ljungbox_p_lag7": 0.0002798244672628673, "mean_error": 231.62093521479306, "lam": [0.14, 0.3, 0.48, 0.78, 0.78, 0.68, 0.62, 0.14]}
+    magnitude 1.5 done
+    magnitude 2.0 done
+    magnitude 3.0 done
+    magnitude 4.0 done
+
+Anomaly injection (sigma = 396.3 kWh, 4 anomalies / 56 days)
+                           auc                          ap                     
+mag                       1.5    2.0    3.0    4.0    1.5    2.0    3.0    4.0
+rule                                                                          
+equal-weight fusion     0.573  0.587  0.670  0.740  0.161  0.164  0.211  0.262
+fusion (paper weights)  0.596  0.629  0.735  0.804  0.172  0.184  0.249  0.326
+resid:Naive             0.610  0.620  0.676  0.720  0.159  0.170  0.198  0.234
+resid:SSA-R             0.601  0.672  0.779  0.874  0.190  0.230  0.345  0.517
+resid:SeasonalNaive     0.660  0.730  0.814  0.852  0.179  0.200  0.266  0.319
+single:ae               0.529  0.535  0.578  0.624  0.144  0.150  0.167  0.183
+single:iforest          0.527  0.527  0.559  0.627  0.150  0.165  0.201  0.231
+single:kl               0.511  0.467  0.480  0.484  0.144  0.134  0.141  0.132
+single:ocsvm            0.526  0.518  0.558  0.629  0.140  0.137  0.161  0.189
+single:resid            0.640  0.707  0.835  0.882  0.185  0.206  0.304  0.395
+single:ssa              0.582  0.640  0.742  0.839  0.168  0.203  0.273  0.378
+
+Precision / recall / F1 at development false-alarm thresholds
+                                  precision  recall     f1
+rule                   mag q                             
+CSVB residual only     1.5 0.80      0.106   0.588  0.179
+                           0.90      0.152   0.376  0.216
+                           0.95      0.082   0.130  0.100
+                       2.0 0.80      0.126   0.731  0.215
+                           0.90      0.188   0.510  0.274
+                           0.95      0.126   0.214  0.157
+                       3.0 0.80      0.148   0.891  0.254
+                           0.90      0.252   0.762  0.377
+                           0.95      0.212   0.408  0.277
+                       4.0 0.80      0.157   0.958  0.269
+                           0.90      0.272   0.896  0.415
+                           0.95      0.319   0.695  0.435
+equal-weight fusion    1.5 0.80      0.090   0.382  0.145
+                           0.90      0.102   0.238  0.141
+                           0.95      0.109   0.188  0.136
+                       2.0 0.80      0.096   0.446  0.157
+                           0.90      0.102   0.271  0.147
+                           0.95      0.111   0.208  0.143
+                       3.0 0.80      0.112   0.574  0.186
+                           0.90      0.144   0.425  0.212
+                           0.95      0.152   0.334  0.205
+                       4.0 0.80      0.127   0.720  0.215
+                           0.90      0.162   0.580  0.251
+                           0.95      0.185   0.496  0.264
+fusion (paper weights) 1.5 0.80      0.089   0.458  0.149
+                           0.90      0.107   0.282  0.154
+                           0.95      0.119   0.238  0.157
+                       2.0 0.80      0.094   0.515  0.159
+                           0.90      0.119   0.349  0.176
+                           0.95      0.131   0.290  0.179
+                       3.0 0.80      0.119   0.698  0.202
+                           0.90      0.149   0.494  0.227
+                           0.95      0.166   0.426  0.236
+                       4.0 0.80      0.131   0.838  0.226
+                           0.90      0.175   0.654  0.274
+                           0.95      0.204   0.612  0.303
+
+======================================================================
+LEAD1.0: 135 eligible buildings; evaluation buildings [190, 235, 246, 254, 275, 276, 290, 293, 658, 729, 884, 896, 931, 969, 1001, 1172, 1261, 1284, 1306, 1323]; weight-tuning buildings [173, 801, 935, 941, 974, 988, 992, 1143, 1219, 1247]
+
+[D1] Multi-building forecasting (20 buildings x 56 test days)...
+
+Mean rank across buildings (1 = best):
+ Theta             2.85
+ETS               3.65
+SARIMA            3.75
+Ridge-AR          4.00
+CSVB              4.40
+SSA+ARIMA         6.15
+SSA+ETS           6.20
+Naive             7.45
+SSA-R             7.75
+SSA-Trend         9.65
+SeasonalNaive    10.15
+
+CSVB vs each method across buildings (geometric-mean RMSE ratio, bootstrap CI over buildings, Wilcoxon signed-rank, Holm):
+                geo_mean_ratio     lo     hi  csvb_wins   n  p_wilcoxon  p_Holm
+comparator                                                                    
+SeasonalNaive           0.726  0.676  0.768         20  20       0.000   0.000
+SSA-Trend               0.727  0.667  0.790         20  20       0.000   0.000
+SSA-R                   0.868  0.829  0.909         18  20       0.000   0.000
+Naive                   0.886  0.824  0.946         18  20       0.001   0.008
+SSA+ARIMA               0.931  0.884  0.979         14  20       0.017   0.086
+SSA+ETS                 0.939  0.885  0.993         13  20       0.083   0.248
+Ridge-AR                1.024  0.999  1.049          8  20       0.105   0.248
+SARIMA                  1.044  0.979  1.115          8  20       0.294   0.294
+ETS                     1.065  1.002  1.133          6  20       0.053   0.213
+Theta                   1.135  1.057  1.223          7  20       0.011   0.064
+
+[D2] Anomaly screening against GENUINE LEAD labels...
+    building 190 scored (14 anomalous days of 183)
+    building 235 scored (13 anomalous days of 183)
+    building 246 scored (11 anomalous days of 183)
+    building 254 scored (13 anomalous days of 183)
+    building 275 scored (14 anomalous days of 183)
+    building 276 scored (13 anomalous days of 183)
+    building 290 scored (23 anomalous days of 183)
+    building 293 scored (5 anomalous days of 183)
+    building 658 scored (11 anomalous days of 183)
+    building 729 scored (7 anomalous days of 183)
+    building 884 scored (4 anomalous days of 183)
+    building 896 scored (5 anomalous days of 183)
+    building 931 scored (8 anomalous days of 183)
+    building 969 scored (4 anomalous days of 183)
+    building 1001 scored (28 anomalous days of 183)
+    building 1172 scored (9 anomalous days of 183)
+    building 1261 scored (26 anomalous days of 183)
+    building 1284 scored (19 anomalous days of 183)
+    building 1306 scored (25 anomalous days of 183)
+    building 1323 scored (20 anomalous days of 183)
+    building 173 scored (8 anomalous days of 183)
+    building 801 scored (7 anomalous days of 183)
+    building 935 scored (32 anomalous days of 183)
+    building 941 scored (5 anomalous days of 183)
+    building 974 scored (3 anomalous days of 183)
+    building 988 scored (7 anomalous days of 183)
+    building 992 scored (9 anomalous days of 183)
+    building 1143 scored (4 anomalous days of 183)
+    building 1219 scored (2 anomalous days of 183)
+    building 1247 scored (12 anomalous days of 183)
+
+Mean ROC-AUC / PR-AUC over evaluation buildings (genuine labels):
+                                                          auc     ap  prevalence
+rule                                                                           
+Seasonal Naive residual                                0.727  0.287       0.074
+CSVB residual only                                     0.646  0.262       0.074
+Optimised-weight fusion (tuned on 10 other buildings)  0.675  0.260       0.074
+SSA-R residual                                         0.663  0.254       0.074
+Six-signal fusion (submitted weights)                  0.667  0.248       0.074
+Naive residual                                         0.668  0.238       0.074
+Equal-weight fusion                                    0.661  0.234       0.074
+Isolation Forest only                                  0.612  0.200       0.074
+KL only                                                0.511  0.112       0.074
+
+Wilcoxon p, CSVB residual vs each rule (PR-AUC): {'Seasonal Naive residual': 0.784, 'Optimised-weight fusion (tuned on 10 other buildings)': 0.869, 'SSA-R residual': 0.596, 'Six-signal fusion (submitted weights)': 0.245, 'Naive residual': 0.368, 'Equal-weight fusion': 0.083, 'Isolation Forest only': 0.012, 'KL only': 0.0}
+
+Optimised weights [resid, kl, ssa, iforest, ocsvm, ae] (tuned on other buildings): [0.47 0.   0.33 0.03 0.02 0.14]
+Weight sensitivity: mean PR-AUC over 500 random weight vectors: median 0.234, 5-95% [0.186, 0.263]
+
+Precision / recall / F1 at development false-alarm thresholds:
+                                                             precision  recall     f1
+rule                                                  q                             
+CSVB residual only                                    0.80      0.149   0.437  0.213
+                                                      0.90      0.193   0.296  0.215
+                                                      0.95      0.332   0.236  0.241
+Equal-weight fusion                                   0.80      0.119   0.565  0.184
+                                                      0.90      0.163   0.476  0.215
+                                                      0.95      0.151   0.360  0.197
+Optimised-weight fusion (tuned on 10 other buildings) 0.80      0.129   0.458  0.193
+                                                      0.90      0.193   0.371  0.230
+                                                      0.95      0.250   0.278  0.230
+Six-signal fusion (submitted weights)                 0.80      0.124   0.544  0.188
+                                                      0.90      0.171   0.437  0.221
+                                                      0.95      0.185   0.330  0.212

@@ -1,0 +1,43 @@
+
+[F1] Development on the 10 tuning buildings: [148, 159, 254, 270, 657, 730, 732, 1147, 1172, 1258]
+mean rank:
+ CSVB-E    2.6
+CSVB-T    2.7
+Theta     2.9
+CSVB      3.3
+ETS       3.5 
+mean expert weight on CSVB: {'CSVB-E': 0.58, 'CSVB-T': 0.64}
+Frozen variant: CSVB-E
+
+[F2] Confirmation on 20 NEW buildings (pool of 48 never-used eligible buildings): [118, 335, 356, 623, 667, 675, 708, 722, 889, 977, 990, 1068, 1073, 1074, 1245, 1249, 1252, 1253, 1260, 1309]
+
+Mean rank on NEW buildings (1 = best):
+ CSVB-E            2.75
+SARIMA            3.30
+ETS               3.95
+Theta             4.65
+Ridge-AR          5.35
+CSVB              5.45
+SSA+ETS           7.30
+SSA+ARIMA         7.30
+SSA-R             8.55
+Naive             9.20
+SeasonalNaive     9.65
+SSA-Trend        10.55
+
+CSVB-E vs every method on NEW buildings:
+                geo_mean_ratio     lo     hi  wins   n  p_wilcoxon  p_Holm
+comparator                                                               
+SSA-Trend               0.555  0.471  0.650    20  20       0.000   0.000
+SeasonalNaive           0.629  0.520  0.733    19  20       0.000   0.000
+Naive                   0.695  0.619  0.780    18  20       0.000   0.000
+SSA-R                   0.776  0.706  0.843    19  20       0.000   0.000
+SSA+ARIMA               0.820  0.758  0.890    18  20       0.000   0.001
+SSA+ETS                 0.824  0.776  0.873    19  20       0.000   0.000
+Ridge-AR                0.891  0.858  0.925    17  20       0.000   0.000
+CSVB                    0.917  0.886  0.947    17  20       0.000   0.001
+ETS                     0.951  0.904  0.992    14  20       0.076   0.228
+Theta                   0.960  0.909  1.008    12  20       0.312   0.624
+SARIMA                  0.972  0.933  1.011    11  20       0.368   0.624
+mean expert weight on CSVB: {'CSVB-E': 0.5}
+ELAPSED 53.9 min

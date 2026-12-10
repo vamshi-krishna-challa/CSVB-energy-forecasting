@@ -1,0 +1,65 @@
+    magnitude 1.5 sigma done
+    magnitude 2.0 sigma done
+    magnitude 3.0 sigma done
+    magnitude 4.0 sigma done
+{
+ "pseudo_labels": {
+  "0.5": 5,
+  "0.75": 2,
+  "1.0": 0
+ },
+ "pseudo_positive_months": [
+  "Jan-25",
+  "May-25",
+  "Sep-25",
+  "Oct-25",
+  "Nov-25"
+ ],
+ "circularity_seasonal_naive_auc": 1.0,
+ "sigma_kwh": 11653.235999999999,
+ "weight_sensitivity": [
+  {
+   "mag": 1.5,
+   "frac_random_weights_beating_paper": 0.218,
+   "corr_auc_resid_weight": 0.6587333204421962
+  },
+  {
+   "mag": 2.0,
+   "frac_random_weights_beating_paper": 0.1655,
+   "corr_auc_resid_weight": 0.7967039844349504
+  },
+  {
+   "mag": 3.0,
+   "frac_random_weights_beating_paper": 0.2795,
+   "corr_auc_resid_weight": 0.834130992611755
+  },
+  {
+   "mag": 4.0,
+   "frac_random_weights_beating_paper": 0.426,
+   "corr_auc_resid_weight": 0.6793554396116906
+  }
+ ],
+ "seed_sd_of_fusion_auc": {
+  "1.5": 0.028,
+  "2.0": 0.027,
+  "3.0": 0.022,
+  "4.0": 0.027
+ }
+}
+                          auc                          ap                     
+mag                       1.5    2.0    3.0    4.0    1.5    2.0    3.0    4.0
+rule                                                                          
+equal-weight fusion     0.736  0.835  0.905  0.864  0.539  0.609  0.716  0.623
+fusion (paper weights)  0.767  0.861  0.917  0.871  0.595  0.692  0.767  0.657
+max fusion              0.500  0.500  0.500  0.500  0.118  0.118  0.118  0.118
+resid:Naive             0.846  0.910  0.937  0.934  0.596  0.660  0.690  0.677
+resid:Ridge-AR          0.854  0.936  0.972  0.982  0.673  0.771  0.860  0.905
+resid:SSA-R             0.810  0.895  0.975  0.971  0.691  0.777  0.908  0.875
+resid:SeasonalNaive     0.810  0.881  0.975  0.979  0.655  0.724  0.877  0.892
+single:ae               0.613  0.708  0.772  0.760  0.333  0.368  0.353  0.261
+single:iforest          0.560  0.626  0.660  0.687  0.250  0.304  0.283  0.302
+single:kl               0.428  0.363  0.361  0.376  0.168  0.153  0.152  0.166
+single:ocsvm            0.500  0.500  0.500  0.500  0.118  0.118  0.118  0.118
+single:resid            0.820  0.902  0.972  0.961  0.671  0.742  0.840  0.737
+single:ssa              0.779  0.815  0.802  0.711  0.561  0.568  0.525  0.387
+ELAPSED 3.5 min

@@ -1,0 +1,98 @@
+Python 3.13.18 | numpy 2.5.3 | pandas 3.0.5 | scipy 1.18.1 | statsmodels 0.15.0 | sklearn 1.9.1 | xgboost 3.4.1 | torch 2.15.0+cu132 | CPU: x86_64
+LEAD1.0: 102 eligible buildings; evaluation buildings [235, 246, 275, 276, 293, 534, 666, 680, 721, 729, 880, 890, 1007, 1137, 1219, 1238, 1257, 1261, 1285, 1315]; weight-tuning buildings [148, 159, 254, 270, 657, 730, 732, 1147, 1172, 1258]
+
+[D1] Multi-building forecasting (20 buildings x 56 test days)...
+
+Mean rank across buildings (1 = best):
+ Theta             2.55
+ETS               3.35
+SARIMA            3.55
+Ridge-AR          4.55
+CSVB              5.05
+SSA+ETS           5.55
+SSA+ARIMA         6.35
+SSA-R             7.25
+Naive             8.20
+SeasonalNaive     9.55
+SSA-Trend        10.05
+
+CSVB vs each method across buildings (geometric-mean RMSE ratio, bootstrap CI over buildings, Wilcoxon signed-rank, Holm):
+                geo_mean_ratio     lo     hi  csvb_wins   n  p_wilcoxon  p_Holm
+comparator                                                                    
+SSA-Trend               0.671  0.619  0.728         20  20       0.000   0.000
+SeasonalNaive           0.736  0.674  0.797         19  20       0.000   0.000
+Naive                   0.802  0.726  0.886         16  20       0.001   0.007
+SSA-R                   0.890  0.850  0.931         17  20       0.000   0.001
+SSA+ARIMA               0.929  0.883  0.976         13  20       0.019   0.077
+SSA+ETS                 0.971  0.934  1.007         12  20       0.216   0.432
+Ridge-AR                1.022  0.986  1.060          9  20       0.546   0.546
+SARIMA                  1.093  1.029  1.165          6  20       0.024   0.077
+ETS                     1.109  1.045  1.176          4  20       0.003   0.016
+Theta                   1.176  1.080  1.278          3  20       0.001   0.007
+
+[D2] Anomaly screening against GENUINE LEAD labels...
+    building 235 scored (13 anomalous days of 183)
+    building 246 scored (11 anomalous days of 183)
+    building 275 scored (14 anomalous days of 183)
+    building 276 scored (13 anomalous days of 183)
+    building 293 scored (5 anomalous days of 183)
+    building 534 scored (2 anomalous days of 183)
+    building 666 scored (4 anomalous days of 183)
+    building 680 scored (8 anomalous days of 183)
+    building 721 scored (4 anomalous days of 183)
+    building 729 scored (7 anomalous days of 183)
+    building 880 scored (5 anomalous days of 183)
+    building 890 scored (4 anomalous days of 183)
+    building 1007 scored (14 anomalous days of 183)
+    building 1137 scored (1 anomalous days of 183)
+    building 1219 scored (2 anomalous days of 183)
+    building 1238 scored (14 anomalous days of 183)
+    building 1257 scored (15 anomalous days of 183)
+    building 1261 scored (26 anomalous days of 183)
+    building 1285 scored (8 anomalous days of 183)
+    building 1315 scored (18 anomalous days of 183)
+    building 148 scored (24 anomalous days of 183)
+    building 159 scored (25 anomalous days of 183)
+    building 254 scored (13 anomalous days of 183)
+    building 270 scored (17 anomalous days of 183)
+    building 657 scored (12 anomalous days of 183)
+    building 730 scored (6 anomalous days of 183)
+    building 732 scored (7 anomalous days of 183)
+    building 1147 scored (0 anomalous days of 183)
+    building 1172 scored (9 anomalous days of 183)
+    building 1258 scored (40 anomalous days of 183)
+
+Mean ROC-AUC / PR-AUC over evaluation buildings (genuine labels):
+                                                          auc     ap  prevalence
+rule                                                                           
+Optimised-weight fusion (tuned on 10 other buildings)  0.650  0.226       0.051
+CSVB residual only                                     0.638  0.212       0.051
+Naive residual                                         0.652  0.204       0.051
+Six-signal fusion (submitted weights)                  0.623  0.198       0.051
+SSA-R residual                                         0.634  0.194       0.051
+Equal-weight fusion                                    0.609  0.176       0.051
+Seasonal Naive residual                                0.640  0.174       0.051
+Isolation Forest only                                  0.575  0.115       0.051
+KL only                                                0.465  0.084       0.051
+
+Wilcoxon p, CSVB residual vs each rule (PR-AUC): {'Optimised-weight fusion (tuned on 10 other buildings)': 0.841, 'Naive residual': 0.956, 'Six-signal fusion (submitted weights)': 0.43, 'SSA-R residual': 0.596, 'Equal-weight fusion': 0.076, 'Seasonal Naive residual': 0.498, 'Isolation Forest only': 0.012, 'KL only': 0.0}
+
+Optimised weights [resid, kl, ssa, iforest, ocsvm, ae] (tuned on other buildings): [0.32 0.08 0.23 0.01 0.   0.35]
+Weight sensitivity: mean PR-AUC over 500 random weight vectors: median 0.168, 5-95% [0.127, 0.207]
+
+Precision / recall / F1 at development false-alarm thresholds:
+                                                             precision  recall     f1
+rule                                                  q                             
+CSVB residual only                                    0.80      0.106   0.466  0.166
+                                                      0.90      0.152   0.342  0.194
+                                                      0.95      0.210   0.234  0.190
+Equal-weight fusion                                   0.80      0.078   0.542  0.134
+                                                      0.90      0.091   0.403  0.144
+                                                      0.95      0.119   0.333  0.163
+Optimised-weight fusion (tuned on 10 other buildings) 0.80      0.102   0.534  0.167
+                                                      0.90      0.136   0.396  0.194
+                                                      0.95      0.161   0.249  0.183
+Six-signal fusion (submitted weights)                 0.80      0.084   0.499  0.140
+                                                      0.90      0.111   0.425  0.170
+                                                      0.95      0.122   0.299  0.165
+ELAPSED 31.3 min

@@ -1,0 +1,34 @@
+
+== monthly: RMSE (rank of CSVB-E = 4 of 22) ==
+CSVB            8370.1
+BiLSTM->LSTM    8465.5
+-VAE            8483.7
+CSVB-E          8573.7
+SSA-Trend       8697.1
+SSA-R           8908.6
+Theta           8943.4
+Transformer     9172.3
+   CSVB-E vs CSVB: ratio 1.024 [1.00, 1.04] HLN p 0.115
+   CSVB-E vs Theta: ratio 0.959 [0.89, 1.18] HLN p 0.594
+   CSVB-E vs Naive: ratio 0.860 [0.76, 1.19] HLN p 0.356
+   CSVB-E vs SARIMA: ratio 0.860 [0.73, 1.22] HLN p 0.376
+   CSVB-E vs ETS: ratio 0.906 [0.85, 1.14] HLN p 0.365
+   2025: CSVB-E 7952  Naive 6458  CSVB 7940
+   2026: CSVB-E 10060  Naive 10021  CSVB 9885
+   mean weight on CSVB: 0.83
+
+== ashrae: RMSE (rank of CSVB-E = 4 of 22) ==
+SARIMA          694.0
+ETS             703.8
+-VAE            709.2
+CSVB-E          715.7
+SSA+ETS         748.8
+SSA-R           751.0
+CSVB            759.0
+BiLSTM->LSTM    764.8
+   CSVB-E vs CSVB: ratio 0.943 [0.84, 1.01] HLN p 0.131
+   CSVB-E vs Theta: ratio 0.816 [0.61, 1.02] HLN p 0.018
+   CSVB-E vs Naive: ratio 0.489 [0.33, 0.57] HLN p 0.001
+   CSVB-E vs SARIMA: ratio 1.031 [0.89, 1.06] HLN p 0.629
+   CSVB-E vs ETS: ratio 1.017 [0.95, 1.02] HLN p 0.684
+   mean weight on CSVB: 0.17
