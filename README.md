@@ -82,6 +82,11 @@ FOLDERS
   Fig. 8  figure_convergence/make_fig_convergence.py (needs your data1_clean.csv)
                                          Fig. 9  fig_recursive.png           (supplementary)
 
+ADDITIONAL EXPERIMENTS (final revision)
+  additional_experiments/: calendar normalization, three-expert weighting, prospective Jun-Nov 2026 months,
+  54-configuration variational search, adaptive median/MAD anomaly calibration (Section VI-K, Tables XIV-XV).
+  See additional_experiments/README.md.
+
 CHANGES IN THIS VERSION (Dec 10)
   * Fig. 1 label corrected: the SSA pair {2,3} has a period of about four months (was labelled 'annual').
   * Added the one-cell Colab version (all experiments and all nine figures).
